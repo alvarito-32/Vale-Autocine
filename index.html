@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vale para ir al autocine</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      background:
+        radial-gradient(circle at top left, rgba(255,255,255,.18), transparent 32%),
+        linear-gradient(145deg, #101c2d, #263a57 52%, #9e5b6d);
+      color: #fff8ef;
+      overflow: hidden;
+    }
+    .decoration {
+      position: fixed;
+      font-size: 58px;
+      opacity: .34;
+      animation: float 5s ease-in-out infinite;
+    }
+    .d1 { top: 7%; left: 7%; }
+    .d2 { bottom: 8%; right: 8%; animation-delay: 1.4s; }
+    .d3 { top: 18%; right: 13%; animation-delay: 2.2s; }
+    @keyframes float { 50% { transform: translateY(-15px) rotate(8deg); } }
+
+    .card {
+      width: min(780px, 100%);
+      background: rgba(12, 25, 43, .88);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 34px;
+      padding: 42px 26px;
+      text-align: center;
+      box-shadow: 0 24px 65px rgba(0,0,0,.36);
+      position: relative;
+      z-index: 2;
+    }
+    .pill {
+      display: inline-block;
+      background: rgba(255, 219, 168, .14);
+      color: #ffdba8;
+      padding: 10px 17px;
+      border-radius: 999px;
+      font-weight: 800;
+      margin-bottom: 18px;
+      border: 1px solid rgba(255, 219, 168, .2);
+    }
+    h1 {
+      color: #ffdba8;
+      font-size: clamp(42px, 7vw, 72px);
+      line-height: 1.02;
+      letter-spacing: -1px;
+    }
+    .subtitle {
+      max-width: 610px;
+      margin: 20px auto 0;
+      color: #e6dce4;
+      font-size: 19px;
+      line-height: 1.55;
+    }
+    .ticket {
+      max-width: 610px;
+      margin: 28px auto;
+      padding: 20px;
+      border-radius: 24px;
+      background: rgba(255,255,255,.07);
+      border: 2px dashed rgba(255, 219, 168, .55);
+      color: #f6e8dd;
+      line-height: 1.55;
+    }
+    .ticket strong { color: #ffdba8; }
+    a {
+      display: inline-block;
+      text-decoration: none;
+      padding: 16px 27px;
+      border-radius: 999px;
+      color: #243247;
+      background: linear-gradient(135deg, #ffdba8, #f2a66d);
+      font-weight: 800;
+      font-size: 17px;
+      box-shadow: 0 12px 25px rgba(0,0,0,.22);
+      transition: .2s ease;
+    }
+    a:hover { transform: translateY(-2px); }
+    .footer { color: #ffdba8; margin-top: 20px; font-weight: 800; }
+  </style>
+</head>
+<body>
+  <div class="decoration d1">🎬</div>
+  <div class="decoration d2">🍿</div>
+  <div class="decoration d3">🚗</div>
+
+  <main class="card">
+    <div class="pill">🎁 Vale especial</div>
+    <h1>Vale para ir<br />al autocine</h1>
+
+    <p class="subtitle">
+      Una noche de película, coche preparado, cena improvisada y comentarios durante los créditos.
+    </p>
+
+    <section class="ticket">
+      <strong>Incluye:</strong> peli, cena dentro del coche, aperitivos, bebidas, risas y derecho a opinar sobre la película como si fuéramos críticos profesionales.
+    </section>
+
+    <a href="condiciones-autocine.html">Canjear vale</a>
+    <div class="footer">Preparado con cariño y con ganas de peli ❤️</div>
+  </main>
+</body>
+</html>

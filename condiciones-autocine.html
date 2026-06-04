@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Condiciones para canjear el vale del autocine</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
+    body {
+      min-height: 100vh;
+      padding: 24px 16px 42px;
+      background:
+        radial-gradient(circle at top, rgba(255,255,255,.12), transparent 34%),
+        linear-gradient(150deg, #101c2d, #243954 52%, #6d4458 100%);
+      color: #fff8ef;
+    }
+    .wrap { width: min(900px, 100%); margin: 0 auto; }
+    .hero, .panel, .progress-card {
+      background: rgba(12, 25, 43, .88);
+      border: 1px solid rgba(255,255,255,.17);
+      box-shadow: 0 18px 44px rgba(0,0,0,.28);
+    }
+    .hero {
+      padding: 30px 20px;
+      border-radius: 28px;
+      text-align: center;
+    }
+    .pill {
+      color: #ffdba8;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-size: 13px;
+    }
+    h1 {
+      color: #ffdba8;
+      margin: 12px auto;
+      font-size: clamp(34px, 6vw, 60px);
+      line-height: 1.08;
+    }
+    .hero p {
+      color: #e9dce4;
+      max-width: 760px;
+      margin: 0 auto;
+      font-size: 17px;
+      line-height: 1.65;
+    }
+    .trap {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255, 219, 168, .12);
+      border: 1px solid rgba(255, 219, 168, .36);
+      color: #fff1d6;
+      line-height: 1.65;
+      font-size: 16px;
+    }
+    .progress-card {
+      margin: 18px 0;
+      border-radius: 22px;
+      padding: 18px;
+    }
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      color: #ffdba8;
+      font-weight: 800;
+    }
+    .bar {
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(255,255,255,.13);
+    }
+    .bar > div {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, #f1a56c, #ffdba8);
+      transition: width .3s ease;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .panel {
+      border-radius: 24px;
+      padding: 20px;
+    }
+    .panel h2 {
+      color: #ffdba8;
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+    .panel p {
+      color: #d8cbd3;
+      line-height: 1.45;
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+    .item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 11px 0;
+      border-bottom: 1px solid rgba(255,255,255,.09);
+      line-height: 1.4;
+    }
+    .item:last-child { border-bottom: none; }
+    input[type="checkbox"] {
+      width: 21px;
+      height: 21px;
+      margin-top: 1px;
+      accent-color: #ffdba8;
+      flex: 0 0 auto;
+    }
+    label { cursor: pointer; color: #fff8ef; font-size: 16px; }
+    .completed {
+      display: none;
+      text-align: center;
+      margin-top: 18px;
+      background: rgba(27, 125, 84, .42);
+      border: 1px solid rgba(134, 239, 172, .55);
+      color: #dcffe8;
+      border-radius: 20px;
+      padding: 18px;
+      font-weight: 800;
+      line-height: 1.5;
+    }
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+    button, a.button {
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 13px 18px;
+      font-weight: 800;
+      font-size: 15px;
+    }
+    .back { background: #ffdba8; color: #243247; }
+    .secondary { background: transparent; color: #ffdba8; border: 1px solid rgba(255,219,168,.55); }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <div class="pill">🎬 Condiciones del canje</div>
+      <h1>Este vale viene con trampa...</h1>
+
+      <p>
+        Solo se podrá canjear si elegimos una película que nos guste a los dos. Nada de soportar dos horas de película por compromiso y fingir al salir que ha estado bien.
+      </p>
+
+      <div class="trap">
+        🍿 Además, el plan no consiste únicamente en llegar al autocine y esperar que la cena aparezca por arte de magia.
+        Para desbloquear oficialmente el vale tendrás que elegir qué cenamos, preparar los aperitivos, decidir las bebidas y pensar en todo lo necesario para montar una noche de cine como corresponde.
+      </div>
+    </section>
+
+    <section class="progress-card">
+      <div class="progress-top">
+        <span>Preparativos del autocine</span>
+        <span id="progressText">0 / 0</span>
+      </div>
+      <div class="bar"><div id="progressBar"></div></div>
+    </section>
+
+    <section class="grid">
+      <div class="panel">
+        <h2>🎥 Película</h2>
+        <p>La primera condición: una película que nos apetezca ver a los dos.</p>
+        <div id="movieRequirements"></div>
+      </div>
+
+      <div class="panel">
+        <h2>🍽️ Cena</h2>
+        <p>Porque una noche de autocine sin cena preparada pierde bastante nivel.</p>
+        <div id="dinnerRequirements"></div>
+      </div>
+
+      <div class="panel">
+        <h2>🍿 Aperitivos</h2>
+        <p>Para picar durante la película sin convertir el coche en una zona de guerra.</p>
+        <div id="snackRequirements"></div>
+      </div>
+
+      <div class="panel">
+        <h2>🥤 Bebidas y extras</h2>
+        <p>Todo lo necesario para que el plan esté completo de verdad.</p>
+        <div id="extraRequirements"></div>
+      </div>
+    </section>
+
+    <div id="completedMessage" class="completed">
+      🎉 ¡Todo preparado! La película está elegida, la cena pensada y el coche listo. El vale para ir al autocine queda oficialmente desbloqueado.
+    </div>
+
+    <div class="actions">
+      <a class="button back" href="index.html">← Volver al vale</a>
+      <button class="secondary" id="resetButton">Reiniciar casillas</button>
+    </div>
+  </main>
+
+  <script>
+    const groups = [
+      {
+        container: "movieRequirements",
+        prefix: "movie",
+        items: [
+          "Elegir una película que nos guste a los dos",
+          "Comprobar el horario de la sesión",
+          "Confirmar que llegamos con tiempo"
+        ]
+      },
+      {
+        container: "dinnerRequirements",
+        prefix: "dinner",
+        items: [
+          "Elegir qué vamos a cenar",
+          "Preparar o comprar la cena",
+          "Llevar cubiertos o servilletas si hacen falta"
+        ]
+      },
+      {
+        container: "snackRequirements",
+        prefix: "snack",
+        items: [
+          "Elegir aperitivos",
+          "Llevar algo dulce o postre",
+          "Llevar algo para picar durante la película"
+        ]
+      },
+      {
+        container: "extraRequirements",
+        prefix: "extra",
+        items: [
+          "Elegir las bebidas",
+          "Llevar agua",
+          "Preparar una manta por si refresca",
+          "Llevar ganas de disfrutar del plan"
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = "preparativosAutocine";
+    const state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+
+    function makeId(prefix, index) {
+      return `${prefix}-${index}`;
+    }
+
+    function renderGroups() {
+      groups.forEach(group => {
+        const container = document.getElementById(group.container);
+
+        group.items.forEach((title, index) => {
+          const id = makeId(group.prefix, index);
+          const row = document.createElement("div");
+          row.className = "item";
+
+          const checkbox = document.createElement("input");
+          checkbox.type = "checkbox";
+          checkbox.id = id;
+          checkbox.checked = Boolean(state[id]);
+
+          checkbox.addEventListener("change", () => {
+            state[id] = checkbox.checked;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            updateProgress();
+          });
+
+          const label = document.createElement("label");
+          label.htmlFor = id;
+          label.textContent = title;
+
+          row.appendChild(checkbox);
+          row.appendChild(label);
+          container.appendChild(row);
+        });
+      });
+    }
+
+    function updateProgress() {
+      const ids = groups.flatMap(group =>
+        group.items.map((_, index) => makeId(group.prefix, index))
+      );
+
+      const completed = ids.filter(id => state[id]).length;
+      const total = ids.length;
+      const percent = total ? Math.round((completed / total) * 100) : 0;
+
+      document.getElementById("progressText").textContent = `${completed} / ${total}`;
+      document.getElementById("progressBar").style.width = `${percent}%`;
+      document.getElementById("completedMessage").style.display = completed === total ? "block" : "none";
+    }
+
+    document.getElementById("resetButton").addEventListener("click", () => {
+      const confirmReset = confirm("¿Seguro que quieres borrar todas las casillas marcadas?");
+      if (!confirmReset) return;
+      localStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    });
+
+    renderGroups();
+    updateProgress();
+  </script>
+</body>
+</html>
